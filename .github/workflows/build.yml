@@ -1,0 +1,31 @@
+name: Build template
+
+# Builds the template's extension against the latest courier-ios release, so SDK API changes
+# that break or add warnings to the generated code fail here first.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 14 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build (Swift ${{ matrix.swift-version }})
+    runs-on: macos-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        swift-version: ["5.0", "6.0"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: xcodebuild -version
+      - run: sh ci/build.sh SWIFT_VERSION=${{ matrix.swift-version }}

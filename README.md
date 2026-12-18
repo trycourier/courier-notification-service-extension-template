@@ -6,9 +6,13 @@ Courier does not modify your notification content. This is only used to track th
 
 ## Install
 
+Requires Xcode 16+ and the [Courier iOS SDK](https://github.com/trycourier/courier-ios), which needs iOS 15.0+ (set the new target's minimum deployment to iOS 15.0 or later).
+
 1. Download this repo and run `sh make_template.sh`.
 2. In Xcode, go to **File > New > Target**, pick **Courier Service**, and click **Finish**.
 3. Add the `Courier_iOS` library to the new target. If your project doesn't have the package yet, go to **File > Add Package Dependencies**, paste `https://github.com/trycourier/courier-ios`, and pick **Up to Next Major Version**.
+
+To check the template against the latest SDK release, run `sh ci/build.sh`. It builds the extension for the iOS Simulator with warnings treated as errors, and CI runs it weekly.
 
 ## More about Notification Service Extensions
 
