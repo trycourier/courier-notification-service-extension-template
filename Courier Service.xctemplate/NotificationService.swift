@@ -2,7 +2,8 @@
 
 import Courier_iOS
 
-class ___FILEBASENAME___: CourierNotificationServiceExtension {
+// Subclasses must restate the @unchecked Sendable conformance of CourierNotificationServiceExtension.
+class ___FILEBASENAME___: CourierNotificationServiceExtension, @unchecked Sendable {
 
     //               ╔══════════════════════════════╗
     //      ^        ║ You can override this class, ║
